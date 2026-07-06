@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مجلة - Maria Ehab</title>
+    
+    <!-- استدعاء خطوط جوجل لتصميم أنيق -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS Variables (Light & Dark Themes) --- */
+        :root[data-theme="light"] {
+            --bg-main: #FBFCE9;        /* لون الخلفية الرئيسي */
+            --bg-card: #ffffff;        /* لون خلفية ورقة المقال */
+            --text-main: #565350;      /* لون النص الأساسي */
+            --text-muted: #8FA295;     /* لون النصوص الفرعية */
+            --accent: #8FA295;         /* لون العناوين والتمييز */
+            --accent-light: #C2D5BC;   /* لون فاتح للتفاصيل */
+            --border-color: #C2D5BC;   /* لون الإطارات */
+            --shadow: rgba(86, 83, 80, 0.1);
+        }
+
+        :root[data-theme="dark"] {
+            /* ألوان سينيمائية داكنة */
+            --bg-main: #0a0a0a;        /* أسود عميق جداً للخلفية */
+            --bg-card: #141414;        /* أسود أفتح قليلاً لورقة المقال */
+            --text-main: #e0e0e0;      /* رمادي فاتح مريح للعين */
+            --text-muted: #8a8a8a;     /* رمادي داكن للتفاصيل */
+            --accent: #c5a059;         /* ذهبي سينيمائي دافئ */
+            --accent-light: #2c2c2c;   /* رمادي داكن */
+            --border-color: #333333;   /* إطار داكن */
+            --shadow: rgba(0, 0, 0, 0.7);
+        }
+
+        /* --- Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.9;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+            font-family: 'Tajawal', sans-serif; /* الخط الافتراضي */
+        }
+
+        body[dir="ltr"] {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Floating Controls (Language & Theme) --- */
+        .controls-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+
+        body[dir="ltr"] .controls-container {
+            right: auto;
+            left: 20px;
+        }
+
+        .control-btn {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 8px 16px;
+            cursor: pointer;
+            font-family: inherit;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .control-btn:hover {
+            background-color: var(--accent);
+            color: var(--bg-main);
+            border-color: var(--accent);
+        }
+
+        /* --- Sections Container --- */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* --- Home Section --- */
+        .home-section {
+            text-align: center;
+            padding-bottom: 40px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        /* خط فاصل ديكوري أسفل الهيدر */
+        .home-section::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 30px auto 0;
+            border-radius: 2px;
+        }
+
+        .logo {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            padding: 5px;
+            background-color: var(--bg-card);
+            margin-bottom: 20px;
+            transition: border-color 0.4s ease;
+        }
+
+        .author-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            margin-bottom: 5px;
+        }
+
+        .author-title {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        body[dir="rtl"] .author-name { font-family: 'Amiri', serif; }
+        body[dir="ltr"] .author-name { font-family: 'Playfair Display', serif; }
+
+        /* --- Magazine Page Style (Article Section) --- */
+        .magazine-card {
+            background-color: var(--bg-card);
+            padding: 50px;
+            position: relative;
+            box-shadow: 0 15px 40px var(--shadow);
+            border-radius: 4px;
+            margin-bottom: 60px;
+            transition: background-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* إطار داخلي مزدوج لإعطاء إحساس المجلة المطبوعة */
+        .magazine-card::before {
+            content: "";
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px solid var(--border-color);
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .article-title {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: var(--accent);
+            text-align: center;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+
+        body[dir="rtl"] .article-title { font-family: 'Amiri', serif; }
+        body[dir="ltr"] .article-title { font-family: 'Playfair Display', serif; }
+
+        .article-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .article-content p {
+            font-size: 1.25rem;
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+
+        /* تمييز الخلاصة (Conclusion) كإقتباس */
+        .conclusion {
+            background-color: var(--accent-light);
+            padding: 20px;
+            border-right: 5px solid var(--accent);
+            margin-top: 40px;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: background-color 0.4s ease;
+        }
+        body[dir="ltr"] .conclusion {
+            border-right: none;
+            border-left: 5px solid var(--accent);
+        }
+
+        .hashtag {
+            display: block;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin-top: 40px;
+            direction: ltr; /* لضبط الهاشتاج القبطي بشكل صحيح */
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Video Section --- */
+        .video-section {
+            text-align: center;
+            padding: 50px 20px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            box-shadow: 0 10px 30px var(--shadow);
+        }
+
+        .video-title {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+        }
+        body[dir="rtl"] .video-title { font-family: 'Amiri', serif; }
+
+        .video-container {
+            position: relative;
+            max-width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 2px solid var(--accent-light);
+        }
+
+        video {
+            width: 100%;
+            display: block;
+            cursor: pointer;
+            transition: transform 0.4s ease, filter 0.4s ease;
+            filter: grayscale(20%); /* لمسة سينيمائية خفيفة */
+        }
+
+        video:hover {
+            transform: scale(1.02);
+            filter: grayscale(0%);
+        }
+
+        .video-hint {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* --- Language Toggle Classes --- */
+        .lang-en { display: none; }
+        body[dir="ltr"] .lang-ar { display: none; }
+        body[dir="ltr"] .lang-en { display: block; }
+        span.lang-en { display: none; }
+        body[dir="ltr"] span.lang-ar { display: none; }
+        body[dir="ltr"] span.lang-en { display: inline; }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .magazine-card { padding: 30px 20px; }
+            .article-title { font-size: 1.8rem; }
+            .article-content p { font-size: 1.1rem; }
+            .author-name { font-size: 2rem; }
+            .logo { width: 120px; height: 120px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="controls-container">
+        <button class="control-btn" id="langToggle">En</button>
+        <button class="control-btn" id="themeToggle">🌙</button>
+    </div>
+
+    <div class="container">
+        
+        <header class="home-section">
+            <img src="logo.jpeg" alt="Maria Ehab Logo" class="logo">
+            <h1 class="author-name">ⲚⲓⲞⲩⲣⲱⲟⲩ_ⲛ̀ⲭⲣⲱⲙ</h1>
+            <p class="author-title lang-ar">اسم المجموعة</p>
+            <p class="author-title lang-en">group name</p>
+            
+        </header>
+
+        <section class="magazine-card">
+            <h2 class="article-title lang-ar">معركة جبل الكرم<br>لما البث كان "لا يوجد اتصال"</h2>
+            <h2 class="article-title lang-en">The Battle of Mount Carme<br>When the Broadcast Was "No Connection"</h2>
+
+            <!-- المحتوى العربي -->
+            <div class="article-content lang-ar">
+                <p>أنبياء البعل دخلوا المعركة بثقة زيادة عن اللزوم، جهزوا المذبح وبدأوا ينادوا من الصبح: "يا بعل!"... لكن واضح إن الشبكة كانت واقعة، لأن مفيش أي رد!</p>
+                <p>زادوا الصوت، رقصوا، حاولوا بكل الطرق... ولسه "المستخدم غير متاح حاليًا".</p>
+                <p>ساعتها النبي إيليا قال لهم: "علّوا صوتكم شوية... يمكن نايم، أو مسافر!"</p>
+                <p>بعدها جه دور إيليا. وعلى عكس المتوقع، راح مغرق المذبح بالمية 3 مرات! يعني لو حد بيفكر يقول "أكيد خدعة"، إيليا قفل الباب على أي احتمال.</p>
+                <p>صلى صلاة قصيرة... وفجأة نزلت نار من السماء! في ثواني انتهت المعركة، واتحسمت النتيجة من غير وقت إضافي ولا VAR.</p>
+                
+                <p class="conclusion"><strong>الخلاصة:</strong> لما الله يتدخل، مفيش حاجة اسمها "الإشارة ضعيفة". 😉</p>
+            </div>
+
+            <!-- المحتوى الإنجليزي -->
+            <div class="article-content lang-en">
+                <p>The prophets of Baal entered the battle overconfident. They prepared the altar and started calling from the morning: "O Baal!"... but obviously the network was down, because there was no response!</p>
+                <p>They raised their voices, danced, tried every way... and still "User is currently unavailable".</p>
+                <p>Then the prophet Elijah told them: "Shout a little louder... maybe he is asleep, or traveling!"</p>
+                <p>Then it was Elijah's turn. And contrary to expectations, he drenched the altar with water 3 times! I mean, if anyone was thinking "it must be a trick", Elijah closed the door on any possibility.</p>
+                <p>He prayed a short prayer... and suddenly fire came down from heaven! In seconds the battle ended, and the result was decided without extra time or VAR.</p>
+                
+                <p class="conclusion"><strong>Conclusion:</strong> When God intervenes, there is no such thing as a "weak signal". 😉</p>
+            </div>
+
+            <!-- الهاشتاج المشترك -->
+            <span class="hashtag">#ⲚⲓⲞⲩⲣⲱⲟⲩ_ⲛ̀ⲭⲣⲱⲙ🔥✨</span>
+        </section>
+
+        <!-- سكشن الفيديو -->
+        <section class="video-section">
+            <h3 class="video-title">
+                <span class="lang-ar">شاهد: أحداث معركة جبل الكرمل</span>
+                <span class="lang-en">Watch: The Events of Mount Carmel</span>
+            </h3>
+            
+            
+            <div class="video-container">
+                <video id="carmelVideo" muted loop playsinline controls poster="https://via.placeholder.com/800x450.png?text=Hover+to+Play+Video">
+                    <source src="video.mp4" type="video/mp4">
+                     متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+            </div>
+            
+            <p class="video-hint">
+                <span class="lang-ar">*(مرر الماوس فوق الفيديو ليتم التشغيل تلقائياً)*</span>
+                <span class="lang-en">*(Hover over the video to play automatically)*</span>
+            </p>
+        </section>
+
+    </div>
+
+    <!-- كود الجافاسكريبت -->
+    <script>
+        // --- وظيفة تغيير الثيم (نهاري / ليلي) ---
+        const themeBtn = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            const isRtl = document.body.getAttribute('dir') === 'rtl';
+            
+            if (currentTheme === 'light') {
+                htmlElement.setAttribute('data-theme', 'dark');
+                themeBtn.innerHTML = isRtl ? '☀️ وضع نهاري' : '☀️ Light Mode';
+            } else {
+                htmlElement.setAttribute('data-theme', 'light');
+                themeBtn.innerHTML = isRtl ? '🌙 وضع ليلي' : '🌙 Dark Mode';
+            }
+        });
+
+        // --- وظيفة تغيير اللغة (العربية / الإنجليزية) ---
+        const langBtn = document.getElementById('langToggle');
+        
+        langBtn.addEventListener('click', () => {
+            const currentDir = document.body.getAttribute('dir');
+            const currentTheme = htmlElement.getAttribute('data-theme');
+            
+            if (currentDir === 'rtl') {
+                // التبديل للإنجليزية
+                document.body.setAttribute('dir', 'ltr');
+                htmlElement.setAttribute('lang', 'en');
+                langBtn.textContent = 'العربية';
+                themeBtn.innerHTML = currentTheme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode';
+            } else {
+                // التبديل للعربية
+                document.body.setAttribute('dir', 'rtl');
+                htmlElement.setAttribute('lang', 'ar');
+                langBtn.textContent = 'English';
+                themeBtn.innerHTML = currentTheme === 'light' ? '🌙 وضع ليلي' : '☀️ وضع نهاري';
+            }
+        });
+
+        // --- وظيفة تشغيل الفيديو عند الوقوف عليه (Hover) ---
+        const video = document.getElementById('carmelVideo');
+
+        video.addEventListener('mouseenter', () => {
+            video.play();
+        });
+
+        video.addEventListener('mouseleave', () => {
+            video.pause();
+        });
+    </script>
+</body>
+</html>
