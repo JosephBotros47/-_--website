@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مجلة - Maria Ehab</title>
+    <title>قصة النبي إيليا - مجلة</title>
     
     <!-- استدعاء خطوط جوجل لتصميم أنيق -->
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -22,14 +22,13 @@
         }
 
         :root[data-theme="dark"] {
-            /* ألوان سينيمائية داكنة */
-            --bg-main: #0a0a0a;        /* أسود عميق جداً للخلفية */
-            --bg-card: #141414;        /* أسود أفتح قليلاً لورقة المقال */
-            --text-main: #e0e0e0;      /* رمادي فاتح مريح للعين */
-            --text-muted: #8a8a8a;     /* رمادي داكن للتفاصيل */
-            --accent: #c5a059;         /* ذهبي سينيمائي دافئ */
-            --accent-light: #2c2c2c;   /* رمادي داكن */
-            --border-color: #333333;   /* إطار داكن */
+            --bg-main: #0a0a0a;        
+            --bg-card: #141414;        
+            --text-main: #e0e0e0;      
+            --text-muted: #8a8a8a;     
+            --accent: #c5a059;         
+            --accent-light: #2c2c2c;   
+            --border-color: #333333;   
             --shadow: rgba(0, 0, 0, 0.7);
         }
 
@@ -46,14 +45,14 @@
             line-height: 1.9;
             transition: background-color 0.4s ease, color 0.4s ease;
             overflow-x: hidden;
-            font-family: 'Tajawal', sans-serif; /* الخط الافتراضي */
+            font-family: 'Tajawal', sans-serif; 
         }
 
         body[dir="ltr"] {
             font-family: 'Playfair Display', serif;
         }
 
-        /* --- Floating Controls (Language & Theme) --- */
+        /* --- Floating Controls --- */
         .controls-container {
             position: fixed;
             top: 20px;
@@ -106,7 +105,6 @@
             position: relative;
         }
 
-        /* خط فاصل ديكوري أسفل الهيدر */
         .home-section::after {
             content: '';
             display: block;
@@ -147,7 +145,7 @@
         body[dir="rtl"] .author-name { font-family: 'Amiri', serif; }
         body[dir="ltr"] .author-name { font-family: 'Playfair Display', serif; }
 
-        /* --- Magazine Page Style (Article Section) --- */
+        /* --- Magazine Page Style --- */
         .magazine-card {
             background-color: var(--bg-card);
             padding: 50px;
@@ -158,7 +156,6 @@
             transition: background-color 0.4s ease, box-shadow 0.4s ease;
         }
 
-        /* إطار داخلي مزدوج لإعطاء إحساس المجلة المطبوعة */
         .magazine-card::before {
             content: "";
             position: absolute;
@@ -169,7 +166,7 @@
         }
 
         .article-title {
-            font-size: 2.2rem;
+            font-size: 2.5rem;
             margin-bottom: 40px;
             color: var(--accent);
             text-align: center;
@@ -186,13 +183,22 @@
             z-index: 1;
         }
 
+        .part-title {
+            font-size: 1.6rem;
+            color: var(--accent);
+            margin-top: 40px;
+            margin-bottom: 15px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 5px;
+        }
+        body[dir="rtl"] .part-title { font-family: 'Amiri', serif; font-weight: bold;}
+
         .article-content p {
             font-size: 1.25rem;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             text-align: justify;
         }
 
-        /* تمييز الخلاصة (Conclusion) كإقتباس */
         .conclusion {
             background-color: var(--accent-light);
             padding: 20px;
@@ -214,36 +220,60 @@
             font-weight: bold;
             color: var(--accent);
             margin-top: 40px;
-            direction: ltr; /* لضبط الهاشتاج القبطي بشكل صحيح */
+            direction: ltr;
             letter-spacing: 1px;
             position: relative;
             z-index: 1;
         }
 
-        /* --- Video Section --- */
-        .video-section {
+        /* --- Video & Gallery Sections --- */
+        .video-section, .gallery-section {
             text-align: center;
             padding: 50px 20px;
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 4px;
             box-shadow: 0 10px 30px var(--shadow);
+            margin-bottom: 60px;
         }
 
-        .video-title {
+        .video-title, .gallery-title {
             font-size: 1.8rem;
             color: var(--accent);
             margin-bottom: 30px;
         }
-        body[dir="rtl"] .video-title { font-family: 'Amiri', serif; }
+        body[dir="rtl"] .video-title, body[dir="rtl"] .gallery-title { font-family: 'Amiri', serif; }
+
+        /* شبكة الميديا المشتركة للصور والفيديوهات */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .media-item, .gallery-item {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .media-item:hover, .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px var(--shadow);
+        }
 
         .video-container {
             position: relative;
             max-width: 100%;
-            border-radius: 8px;
+            border-radius: 4px;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            border: 2px solid var(--accent-light);
+            border: 1px solid var(--accent-light);
         }
 
         video {
@@ -251,7 +281,7 @@
             display: block;
             cursor: pointer;
             transition: transform 0.4s ease, filter 0.4s ease;
-            filter: grayscale(20%); /* لمسة سينيمائية خفيفة */
+            filter: grayscale(15%);
         }
 
         video:hover {
@@ -260,10 +290,32 @@
         }
 
         .video-hint {
-            margin-top: 20px;
+            margin-top: 25px;
             font-size: 1rem;
             color: var(--text-muted);
             font-style: italic;
+        }
+
+        /* تنسيقات كروت الجاليري الصور */
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid var(--accent-light);
+            transition: transform 0.4s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.03);
+        }
+
+        .media-caption {
+            margin-top: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--text-main);
         }
 
         /* --- Language Toggle Classes --- */
@@ -278,9 +330,11 @@
         @media (max-width: 768px) {
             .magazine-card { padding: 30px 20px; }
             .article-title { font-size: 1.8rem; }
+            .part-title { font-size: 1.3rem; }
             .article-content p { font-size: 1.1rem; }
             .author-name { font-size: 2rem; }
             .logo { width: 120px; height: 120px; }
+            .media-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -288,68 +342,244 @@
 
     <div class="controls-container">
         <button class="control-btn" id="langToggle">En</button>
-        <button class="control-btn" id="themeToggle">🌙</button>
+        <button class="control-btn" id="themeToggle">🌙 وضع ليلي</button>
     </div>
 
     <div class="container">
         
         <header class="home-section">
             <img src="logo.jpeg" alt="Maria Ehab Logo" class="logo">
-            <h1 class="author-name">ⲚⲓⲞⲩⲣⲱⲟⲩ_ⲛ̀ⲭⲣⲱⲙ</h1>
+            <h1 class="author-name">ني أوروو إن خروم... نار لا تنطفئ وإيمان لا ينهزم.</h1>
             <p class="author-title lang-ar">اسم المجموعة</p>
-            <p class="author-title lang-en">group name</p>
-            
+            <p class="author-title lang-en">Group Name</p>
         </header>
 
         <section class="magazine-card">
-            <h2 class="article-title lang-ar">معركة جبل الكرم<br>لما البث كان "لا يوجد اتصال"</h2>
-            <h2 class="article-title lang-en">The Battle of Mount Carme<br>When the Broadcast Was "No Connection"</h2>
+            <h2 class="article-title lang-ar">قصة النبي إيليا التشبي</h2>
+            <h2 class="article-title lang-en">The Story of Prophet Elijah</h2>
 
-            <!-- المحتوى العربي -->
+            <!-- المحتوى العربي كاملاً -->
             <div class="article-content lang-ar">
-                <p>أنبياء البعل دخلوا المعركة بثقة زيادة عن اللزوم، جهزوا المذبح وبدأوا ينادوا من الصبح: "يا بعل!"... لكن واضح إن الشبكة كانت واقعة، لأن مفيش أي رد!</p>
-                <p>زادوا الصوت، رقصوا، حاولوا بكل الطرق... ولسه "المستخدم غير متاح حاليًا".</p>
-                <p>ساعتها النبي إيليا قال لهم: "علّوا صوتكم شوية... يمكن نايم، أو مسافر!"</p>
-                <p>بعدها جه دور إيليا. وعلى عكس المتوقع، راح مغرق المذبح بالمية 3 مرات! يعني لو حد بيفكر يقول "أكيد خدعة"، إيليا قفل الباب على أي احتمال.</p>
-                <p>صلى صلاة قصيرة... وفجأة نزلت نار من السماء! في ثواني انتهت المعركة، واتحسمت النتيجة من غير وقت إضافي ولا VAR.</p>
                 
-                <p class="conclusion"><strong>الخلاصة:</strong> لما الله يتدخل، مفيش حاجة اسمها "الإشارة ضعيفة". 😉</p>
+                <h3 class="part-title" style="margin-top:0;">1. نهر كريث وأرملة صرفة صيدا</h3>
+                <p>إن إيليا النبي راح للملك أخاب وقال له إن ربنا هيمنع المطر والندى ومش هينزلوا غير لما ربنا يؤمر، وده حصل بسبب إن الشعب كان سايب ربنا وبيعبدوا الأوثان.</p>
+                <p>بعد كده ربنا قال لإيليا يستخبى عند نهر اسمه نهر كريث، في الفترة اللي قعد فيها هناك كان بيشرب من النهر وكان كل يوم الغربان بتجيب له أكل الصبح وبالليل.</p>
+                <p>بعد كده النهر نشف بسبب الجفاف، ربنا بعت إيليا لواحدة أرملة في صرفة، والست دي كانت فقيرة جداً وما عندهاش غير شوية دقيق وشوية زيت قليلين. الست دي كانت مفكرة إن دي آخر أكلة هتاكلها هي وابنها وبعد كده هيموتوا من الجوع.</p>
+                <p>لكن الحقيقة كانت عكس كده خالص، إيليا النبي قال لها: "ما تخافيش اعملي لي أنا الأول رغيف صغير وربنا هيبارك في الأكل اللي عندك ومش هيخلصوا لغاية لما المطر ينزل". وفعلاً الأرملة صدقت كلام إيليا ووثقت في إيليا وفي ربنا، وفعلاً الدقيق والزيت اللي كانوا عندها فضلوا موجودين وما خلصوش.</p>
+                <p>بعد كده ابن الأرملة تعب خالص ومات، راح إيليا صلى لربنا إنه يقوم ابن الأرملة وربنا استجاب ورجع الولد للحياة، بعد كده الأرملة عرفت إن إيليا رجل الله كل كلام ربنا اللي بيقوله ده حق.</p>
+
+                <h3 class="part-title">2. الأصحاح رقم 18: معجزة جبل الكرمل</h3>
+                <p>وبعد ثلاث سنين من الجفاف ربنا قال لإيليا النبي يروح يقابل الملك أخاب ويقول له إن المطر هينزل. لما كان إيليا النبي ماشي في الطريق قابل راجل اسمه عوبديا، والراجل ده كان بيخدم عند الملك أخاب ولكنه كان بيخاف من ربنا وبيسمع كلمة ربنا وخبى 100 نبي من أنبياء الرب علشان ينقذهم من الملكة إيزابل اللي كانت شريرة.</p>
+                <p>لما إيليا قابل الملك أخاب، الملك أخاب قال له: "أنت اللي جايب كل المصايب دي لإسرائيل؟" لكن إيليا رد وقال له إن السبب الحقيقي هو إن أخاب والشعب سابوا ربنا وعبدوا البعل. بعد كده إيليا طلب إن هو يجمع الشعب وأنبياء البعل على جبل الكرمل.</p>
+                <p>إيليا جمع كل الشعب وأنبياء البعل على جبل الكرمل، وقال للشعب: "لحد إمتى هتفضلوا محتارين بين ربنا والبعل؟ لو ربنا هو الإله اعبدوه، ولو البعل هو الإله اعبدوه." لكن الشعب ما ردش عليه.</p>
+                <p>بعد كده إيليا اقترح يعملوا اختبار: كل طرف يجهز ذبيحة من غير ما يولع فيها نار، والإله الحقيقي هو اللي ينزل نار من السماء ويحرق الذبيحة. أنبياء البعل جهزوا ذبيحتهم، وفضلوا يدعوا ويصرخوا من الصبح لحد المغرب، لكن محدش رد عليهم، وماحصلتش أي معجزة.</p>
+                <p>بعد كده إيليا رمّم مذبح الرب، وحط الذبيحة عليه، وسكب عليها مية 3 مرات، علشان يبين إن مفيش أي خدعة. صلى إيليا لربنا صلاة قصيرة، وفجأة ربنا نزل نار من السماء أكلت الذبيحة والحطب والحجارة وحتى المية اللي كانت حوالين المذبح.</p>
+                <p>لما الشعب شاف المعجزة، وقعوا على الأرض وسجدوا وقالوا: "الرب هو الله، الرب هو الله." بعد كده اتقبض على أنبياء البعل واتنفذ فيهم حكم الموت. بعدها إيليا صلى لربنا علشان المطر ينزل، وبعد شوية ظهرت سحابة صغيرة، وبعدها نزل مطر غزير وانتهى الجفاف.</p>
+
+                <h3 class="part-title">3. الأصحاح رقم 19: جبل حوريب ودعوة أليشع</h3>
+                <p>بعد ما الملكة إيزابل عرفت إن إيليا قتل أنبياء البعل هددته إنها هتقتله، طبعاً إيليا خاف راح بسرعة هرب يستخبى في البرية وكان تعبان جداً لدرجة إنه طلب من ربنا طلب قريب جداً، والطلب ده كان إن هو طلب من ربنا إن هو يموت.</p>
+                <p>بعد كده ربنا بعت له ملاك صحاه مرتين وبعتله معاه أكل وشرب علشان يقويه. بعد كده إيليا فضل ماشي لمدة 40 يوم و 40 ليلة لغاية لما وصل لجبل حوريب، وهناك ربنا كلمه لكن مش في الريح الشديدة ولا في الزلزال ولا في النار، لكن كلمه بصوت هادي خفيف.</p>
+                <p>وإيليا اشتكى لربنا وقال له إن هو بقى لوحده وكل الناس سابته وسابت عبادة ربنا وبقيوا بيعبدوا البعل، ولكن ربنا طمنه وقال له إن لسه في 7000 شخص لسه بيعبدوا ربنا ومش بيعبدوا البعل. وبعد كده ربنا طلب من إيليا إن هو يمسح أليشع علشان يبقى نبي بعده، راح إيليا لأليشع وكلمه وفعلاً أليشع ساب شغله وساب كل حاجة ومشي وراء إيليا وبقى تلميذه.</p>
+
+                <h3 class="part-title">4. قصة كرم نابوت اليزرعيلي</h3>
+                <p>كان في راجل اسمه نابوت اليزرعيلي، الراجل ده كان عنده كرم جنب قصر الملك أخاب. الملك أخاب طلب من نبوت إنه يبيع له الكرم أو يبدله بكرم أحسن، لكن نابوت رفض لأنه ورث آبائه. أخاب زعل جداً وفضل مكتئب وما رضيش يأكل.</p>
+                <p>لما إيزابل عرفت السبب اللي مزعل أخاب قالت له ما تزعلش وأنا هجيب لك الكرم اللي أنت عايزه. راحت إيزابل لبست نابوت في تهمة، التهمة دي هي إن هو أساء في حق ربنا والملك، وكمان خلت الناس تشهد عليه زور. الشعب صدق الشهود الكذابين، واتحكم على نابوت اليزرعيلي بالموت واترجم بالحجارة. بعد ما مات نابوت، قالت إيزابل لأخاب يروح يأخذ الكرم لأنه بقى من غير صاحب.</p>
+                <p>ربنا بعت إيليا لأخاب، وقاله إن ربنا غضبان عليه بسبب الظلم وقتل نابوت وأخذ كرمه. لما أخاب سمع كلام ربنا، حزن واتواضع وتاب قدام ربنا، ربنا قبل توبته، وقال إن العقاب الكامل مش هيحصل في أيامه لكنه هييجي على بيته بعد كده.</p>
+
+                <h3 class="part-title">5. الملك أخزيا ونار السماء</h3>
+                <p>بعد وفاة أخاب بقى ابنه أخزيا ملك، أخزيا وقع من شباك في قصره واتصاب فبعت رسل يسألوا الإله بعل زبوب إذا كان هيخف ولا لأ. ربنا بعت النبي إيليا يقابل الرسل وقالهم يرجعوا للملك ويقولوا له هو مفيش إله في إسرائيل علشان تروح تسأل إله غريب؟ وقاله إنه مش هيقوم من مرضه وهيموت.</p>
+                <p>الملك عرف إن اللي قال الكلام ده هو إيليا فبعت قائد مع 50 جندي يقبضوا عليه. القائد طلب من إيليا ينزل لكن إيليا قال لو أنا رجل الله تنزل نار من السماء، فنزلت نار من السماء وأكلت القائد والخمسين جندي. الملك بعت قائد تاني مع 50 جندي وحصل معاهم نفس اللي حصل مع الأول.</p>
+                <p>بعد كده بعت قائد ثالث لكنه اتواضع واتوسل لإيليا إنه يرحمهم. ربنا قال لإيليا ينزل معاه ومايخافش فراح للملك وقاله تاني إنه هيموت لأنه لجأ لإله غريب بدل ما يسأل ربنا، وفي النهاية مات أخزيا زي ما ربنا قال على لسان إيليا.</p>
+
+                <p class="conclusion"><strong>الخلاصة للجميع:</strong> قوة الله تظهر في الضعف، وأمانته تدوم مع من يثقون به ويحفظون عهده. 😉</p>
             </div>
 
-            <!-- المحتوى الإنجليزي -->
+            <!-- المحتوى الإنجليزي كاملاً -->
             <div class="article-content lang-en">
-                <p>The prophets of Baal entered the battle overconfident. They prepared the altar and started calling from the morning: "O Baal!"... but obviously the network was down, because there was no response!</p>
-                <p>They raised their voices, danced, tried every way... and still "User is currently unavailable".</p>
-                <p>Then the prophet Elijah told them: "Shout a little louder... maybe he is asleep, or traveling!"</p>
-                <p>Then it was Elijah's turn. And contrary to expectations, he drenched the altar with water 3 times! I mean, if anyone was thinking "it must be a trick", Elijah closed the door on any possibility.</p>
-                <p>He prayed a short prayer... and suddenly fire came down from heaven! In seconds the battle ended, and the result was decided without extra time or VAR.</p>
                 
-                <p class="conclusion"><strong>Conclusion:</strong> When God intervenes, there is no such thing as a "weak signal". 😉</p>
+                <h3 class="part-title" style="margin-top:0;">1. Brook Cherith and the Widow of Zarephath</h3>
+                <p>The Prophet Elijah went to King Ahab and declared that God would withhold rain and dew except at his word, because the people had forsaken God to worship idols.</p>
+                <p>God then told Elijah to hide by the Brook Cherith, where he drank from the brook and ravens brought him bread and meat every morning and evening.</p>
+                <p>When the brook dried up due to drought, God sent him to a poor widow in Zarephath. She only had a handful of flour and a little oil, believing it would be the last meal for her and her son before they starved.</p>
+                <p>Elijah told her, "Do not fear; make me a small cake first. God will multiply your food until the rain returns." She trusted God, and her flour and oil never ran out.</p>
+                <p>Later, her son fell ill and died. Elijah prayed to God, and the boy was restored to life. The widow then knew that Elijah was truly a man of God.</p>
+
+                <h3 class="part-title">2. Chapter 18: The Miracle on Mount Carmel</h3>
+                <p>After three years of drought, God commanded Elijah to meet Ahab and announce that rain was coming. On his way, Elijah met Obadiah, a devout servant of the king who had hidden 100 prophets from the wicked Queen Jezebel.</p>
+                <p>When they met, Ahab accused Elijah of troubling Israel. Elijah replied that Ahab’s idolatry was the true cause and challenged him to gather the people and the prophets of Baal on Mount Carmel.</p>
+                <p>Elijah addressed the crowd: "How long will you waver between two opinions? If the Lord is God, follow Him; but if Baal, follow him." The people remained silent.</p>
+                <p>He proposed a test: each side would prepare a sacrifice without lighting a fire, and the true God would answer with fire from heaven. The prophets of Baal cried out from morning till evening, but nothing happened.</p>
+                <p>Elijah repaired the altar of the Lord, placed the sacrifice, and poured water over it three times to prove there was no deception. After a short prayer, fire fell from heaven, consuming the sacrifice, the wood, the stones, and the water.</p>
+                <p>The people fell on their faces, shouting, "The Lord, He is God!" The prophets of Baal were executed. Elijah then prayed for rain, a small cloud appeared, and a heavy downpour ended the drought.</p>
+
+                <h3 class="part-title">3. Chapter 19: Mount Horeb and the Calling of Elisha</h3>
+                <p>When Jezebel heard that Elijah had killed the prophets of Baal, she threatened to kill him. Fearful, Elijah fled into the wilderness, exhausted and praying for death.</p>
+                <p>An angel awoke him twice, providing food and drink. Strengthened, Elijah walked for 40 days and nights to Mount Horeb. God spoke to him there—not in the wind, earthquake, or fire, but in a gentle whisper.</p>
+                <p>Elijah complained that he was the only faithful one left, but God assured him that 7,000 in Israel had not bowed to Baal. God then commanded him to anoint Elisha as his successor. Elisha left everything to follow Elijah.</p>
+
+                <h3 class="part-title">4. The Story of Naboth's Vineyard</h3>
+                <p>A man named Naboth owned a vineyard next to Ahab's palace. Ahab wanted to buy or trade it, but Naboth refused as it was his ancestral inheritance. Ahab became depressed and refused to eat.</p>
+                <p>Jezebel orchestrated a plot, framing Naboth with false witnesses who claimed he cursed God and the king. Naboth was stoned to death, and Jezebel told Ahab to seize the vineyard.</p>
+                <p>God sent Elijah to confront Ahab for his cruelty. Upon hearing God’s judgment, Ahab repented and humbled himself. God accepted his repentance, postponing the full punishment until after Ahab’s lifetime.</p>
+
+                <h3 class="part-title">5. King Ahaziah and the Fire from Heaven</h3>
+                <p>After Ahab's death, his son Ahaziah became king. He fell through a lattice in his palace and sent messengers to inquire of Baal-Zebub if he would recover. Elijah intercepted them, rebuking the king for seeking a foreign god and declaring he would die.</p>
+                <p>The king sent a captain with 50 soldiers to arrest Elijah. The captain ordered him to come down, but Elijah said, "If I am a man of God, let fire come down from heaven." Fire consumed them. A second captain and his 50 men met the same fate.</p>
+                <p>A third captain humbled himself and begged for mercy. God told Elijah to go with him safely. Elijah delivered the message face-to-face to the king, and Ahaziah died just as predicted.</p>
+
+                <p class="conclusion"><strong>Conclusion:</strong> God's power shines in weakness, and His faithfulness endures for those who trust Him. 😉</p>
             </div>
 
-            <!-- الهاشتاج المشترك -->
             <span class="hashtag">#ⲚⲓⲞⲩⲣⲱⲟⲩ_ⲛ̀ⲭⲣⲱⲙ🔥✨</span>
         </section>
 
-        <!-- سكشن الفيديو -->
+        <!-- سكشن مكتبة الفيديوهات الجديد -->
         <section class="video-section">
             <h3 class="video-title">
-                <span class="lang-ar">شاهد: أحداث معركة جبل الكرمل</span>
-                <span class="lang-en">Watch: The Events of Mount Carmel</span>
+                <span class="lang-ar">🎬 مكتبة الفيديوهات</span>
+                <span class="lang-en">🎬 Video Library</span>
             </h3>
             
-            
-            <div class="video-container">
-                <video id="carmelVideo" muted loop playsinline controls poster="https://via.placeholder.com/800x450.png?text=Hover+to+Play+Video">
-                    <source src="video.mp4" type="video/mp4">
-                     متصفحك لا يدعم تشغيل الفيديو.
-                </video>
+            <div class="media-grid">
+                <!-- كارت الفيديو الأول -->
+                <div class="media-item">
+                    <div class="video-container">
+                        <video class="hover-video" muted loop playsinline controls>
+                            <source src="video.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                    <p class="media-caption">
+                        <span class="lang-ar">أحداث معركة جبل الكرمل</span>
+                        <span class="lang-en">The Events of Mount Carmel</span>
+                    </p>
+                </div>
+                
+                <!-- كارت الفيديو الثاني -->
+                <div class="media-item">
+                    <div class="video-container">
+                        <video class="hover-video" muted loop playsinline controls>
+                            <source src="WhatsApp Video 2026-07-09 at 4.35.11 PM.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                    <p class="media-caption">
+                        <span class="lang-ar">اخر لحظات الفقيد فيلو اسحق</span>
+                        <span class="lang-en">اخر لحظات الفقيد فيلو اسحق </span>
+                    </p>
+                </div>
+                <div class="media-item">
+                    <div class="video-container">
+                        <video class="hover-video" muted loop playsinline controls>
+                            <source src="WhatsApp Video 2026-07-09 at 4.35.36 PM.mp4" type="video/mp4">
+                            متصفحك لا يدعم تشغيل الفيديو.
+                        </video>
+                    </div>
+                    <p class="media-caption">
+                        <span class="lang-ar">هنحقق في اللي حصل </span>
+                        <span class="lang-en">خنحقق في اللي حصل</span>
+                    </p>
+                </div>
             </div>
             
             <p class="video-hint">
-                <span class="lang-ar">*(مرر الماوس فوق الفيديو ليتم التشغيل تلقائياً)*</span>
-                <span class="lang-en">*(Hover over the video to play automatically)*</span>
+                <span class="lang-ar">*(مرر الماوس فوق أي فيديو ليتم التشغيل تلقائياً)*</span>
+                <span class="lang-en">*(Hover over any video to play automatically)*</span>
             </p>
+        </section>
+
+        <!-- سكشن معرض الصور الجديد -->
+        <section class="gallery-section">
+            <h3 class="gallery-title">
+                <span class="lang-ar">🖼️ معرض الصور</span>
+                <span class="lang-en">🖼️ Photo Gallery</span>
+            </h3>
+            
+            <div class="media-grid">
+                <!-- الصورة الثانية -->
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-08 at 7.57.50 PM (1).jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-08 at 7.57.50 PM (2).jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                     </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-10 at 4.44.48 PM.jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                   </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-10 at 4.44.51 PM.jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-10 at 4.44.58 PM.jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                   </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-12 at 12.12.16 AM.jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-12 at 12.12.17 AM.jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-12 at 12.15.34 AM.jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-12 at 12.38.08 AM.jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-12 at 12.38.17 AM.jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-12 at 12.38.31 AM.jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-12 at 12.38.38 AM (1).jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-12 at 12.38.38 AM.jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-12 at 12.38.56 AM.jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+                <!-- الصورة الثالثة -->
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-12 at 12.39.36 AM.jpeg" alt="Elijah Chariot" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+                <div class="gallery-item">
+                    <img src="WhatsApp Image 2026-07-12 at 12.39.52 AM.jpeg" alt="Mount Carmel" class="gallery-img">
+                    <p class="media-caption">
+                    </p>
+                </div>
+            </div>
         </section>
 
     </div>
@@ -381,13 +611,11 @@
             const currentTheme = htmlElement.getAttribute('data-theme');
             
             if (currentDir === 'rtl') {
-                // التبديل للإنجليزية
                 document.body.setAttribute('dir', 'ltr');
                 htmlElement.setAttribute('lang', 'en');
                 langBtn.textContent = 'العربية';
                 themeBtn.innerHTML = currentTheme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode';
             } else {
-                // التبديل للعربية
                 document.body.setAttribute('dir', 'rtl');
                 htmlElement.setAttribute('lang', 'ar');
                 langBtn.textContent = 'English';
@@ -395,15 +623,17 @@
             }
         });
 
-        // --- وظيفة تشغيل الفيديو عند الوقوف عليه (Hover) ---
-        const video = document.getElementById('carmelVideo');
+        // --- وظيفة تشغيل الفيديوهات عند الوقوف عليها (Hover) تلقائياً لجميع فيديوهات الموقع ---
+        const videos = document.querySelectorAll('.hover-video');
 
-        video.addEventListener('mouseenter', () => {
-            video.play();
-        });
+        videos.forEach(video => {
+            video.addEventListener('mouseenter', () => {
+                video.play().catch(e => console.log("Auto-play blocked or interrupted"));
+            });
 
-        video.addEventListener('mouseleave', () => {
-            video.pause();
+            video.addEventListener('mouseleave', () => {
+                video.pause();
+            });
         });
     </script>
 </body>
